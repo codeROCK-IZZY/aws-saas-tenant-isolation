@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+infra/.terraform/
+infra/.build/
+infra/*.tfstate*
+infra/.terraform.lock.hcl
+eval/reports/*.json

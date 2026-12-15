@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aws-saas-tenant-isolation"
+version = "1.0.0"
+description = "Multi-tenant SaaS backend on AWS where tenant isolation holds even when the code is wrong: per-request tenant-scoped credentials (ABAC session tags + dynamodb:LeadingKeys), Cognito, API Gateway, Lambda, DynamoDB, S3, Terraform."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+dependencies = ["boto3>=1.35"]
+
+[project.optional-dependencies]
+dev = ["moto[dynamodb,s3,sts,iam]>=5.0", "pytest>=8", "ruff>=0.17", "mypy>=2.0", "boto3-stubs[dynamodb,s3,sts]>=1.35"]
+
+[project.scripts]
+tenantsaas = "tenantsaas.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "PT"]
+ignore = ["PT018"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["src"]
+ignore_missing_imports = true
